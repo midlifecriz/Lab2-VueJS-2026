@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tasks</title>
+</head>
+<body>
+
+<script>
+let count = localStorage.getItem("count");
+
+if (count === null) {
+    count = 0;
+}
+
+count++;
+localStorage.setItem("count", count);
+
+alert("Page loaded " + count + " times");
+
+function loadImage(url) {
+    return new Promise(function(resolve, reject) {
+        let img = document.createElement("img");
+
+        img.src = url;
+        img.width = 200;
+
+        img.onload = function() {
+            resolve(img);
+        };
+
+        img.onerror = function() {
+            reject();
+        };
+    });
+}
+
+async function task2() {
+    let urls = [];
+
+    for (let i = 0; i < 5; i++) {
+        urls.push(prompt("Enter image URL"));
+    }
+
+    for (let i = 0; i < urls.length; i++) {
+        try {
+            let img = await loadImage(urls[i]);
+            document.body.append(img);
+        } catch {
+            let p = document.createElement("p");
+            p.textContent = "Can't load image";
+            document.body.append(p);
+        }
+    }
+}
+
+function task3() {
+    let urls = [];
+
+    for (let i = 0; i < 5; i++) {
+        urls.push(prompt("Enter image URL"));
+    }
+
+    for (let i = 0; i < urls.length; i++) {
+        loadImage(urls[i])
+            .then(function(img) {
+                document.body.append(img);
+            })
+            .catch(function() {
+                let p = document.createElement("p");
+                p.textContent = "Can't load image";
+                document.body.append(p);
+            });
+    }
+}
+
+async function checkIp(ip) {
+    let response = await fetch("https://json.geoiplookup.io/" + ip);
+    let data = await response.json();
+    return data.country_name;
+}
+
+async function task5() {
+    let badCountries = [
+        "Russia",
+        "Belarus",
+        "Afghanistan",
+        "China",
+        "Venezuela",
+        "Iran"
+    ];
+
+    let ips = [];
+
+    for (let i = 0; i < 5; i++) {
+        ips.push(prompt("Enter IP"));
+    }
+
+    let blocked = false;
+
+    for (let i = 0; i < ips.length; i++) {
+        try {
+            let country = await checkIp(ips[i]);
+
+            if (badCountries.includes(country)) {
+                blocked = true;
+            }
+        } catch {
+        }
+    }
+
+    if (blocked) {
+        alert("Our services are not available in your country");
+    } else {
+        alert("Welcome to our website!");
+    }
+}
+
+task2();
+task3();
+task5();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OOP Tasks</title>
+</head>
+<body>
+
+<script>
+class User {
+    #age;
+    #tel;
+
+    constructor(name, age, tel) {
+        this.name = name;
+        this.age = age;
+        this.tel = tel;
+    }
+
+    hello() {
+        console.log("Hi! My name is " + this.name + ". And I am " + this.age + " years old.");
+    }
+
+    get age() {
+        return this.#age;
+    }
+
+    set age(value) {
+        if (Number.isInteger(value) && value >= 1 && value <= 100) {
+            this.#age = value;
+        }
+    }
+
+    get tel() {
+        return this.#tel;
+    }
+
+    set tel(value) {
+        let reg = /^\+7\d{10}$/;
+
+        if (reg.test(value)) {
+            this.#tel = value;
+        }
+    }
+}
+
+function UserFunction(name, age) {
+    this.name = name;
+    this.age = age;
+}
+
+UserFunction.prototype.hello = function() {
+    console.log("Hi! My name is " + this.name + ". And I am " + this.age + " years old.");
+};
+
+class Student extends User {
+    #knowledge = 0;
+
+    constructor(name, age, tel) {
+        super(name, age, tel);
+    }
+
+    hello() {
+        console.log("Hi! My name is " + this.name + ". I am " + this.age + " years old. And I am a student!");
+    }
+
+    learn() {
+        this.#knowledge++;
+    }
+
+    getKnowledge() {
+        return this.#knowledge;
+    }
+}
+
+Array.prototype.reverse = function() {
+    return this.concat(this);
+};
+
+let name = prompt("Enter name");
+let age = Number(prompt("Enter age"));
+let tel = prompt("Enter phone");
+
+let user1 = new User(name, age, tel);
+user1.hello();
+
+let user2 = new UserFunction("Alex", 25);
+user2.hello();
+
+let student = new Student("John", 20, "+79999999999");
+
+student.hello();
+
+student.learn();
+student.learn();
+
+alert(student.getKnowledge());
+
+let arr = [1, 2, 3, 4, 5];
+
+alert(arr.reverse());
+</script>
+
+</body>
+</html>
